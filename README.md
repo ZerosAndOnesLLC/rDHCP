@@ -3,6 +3,7 @@
 [![CI](https://github.com/ZerosAndOnesLLC/rDHCP/actions/workflows/ci.yml/badge.svg)](https://github.com/ZerosAndOnesLLC/rDHCP/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub release](https://img.shields.io/github/v/release/ZerosAndOnesLLC/rDHCP)](https://github.com/ZerosAndOnesLLC/rDHCP/releases)
+[![Discord](https://img.shields.io/badge/chat-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/VXCQvUSk4Q)
 
 A high-performance, dual-stack DHCP server written in Rust. Drop-in replacement for ISC DHCP and Kea with built-in high availability, no external database, and a single static binary.
 
@@ -600,6 +601,12 @@ active-active and Raft HA backends are implemented.
 - **Pull requests** run checks only, on GitHub-hosted `ubuntu-latest` runners: `cargo fmt --check`, `cargo clippy --all-targets -D warnings`, `cargo test`. No release builds or artifacts.
 - **Merges to `main`** don't re-run CI; the PR checks already covered the change.
 - **Releases**: `gh release create v<version> --generate-notes`. Publishing the release triggers `release.yml`, which builds static musl binaries for x86_64 and aarch64 (via `cross`) on GitHub-hosted `ubuntu-latest` and uploads the tarballs to that release. To rebuild an existing release, run the workflow manually with its tag.
+
+## Community
+
+Questions, ideas, or want to show what you're running rDHCP on? Join the
+[Zeros and Ones Discord](https://discord.gg/VXCQvUSk4Q). Pick rDHCP during onboarding to get the #rdhcp channel, or ask in the #help forum.
+Bugs and feature requests go in [GitHub issues](https://github.com/ZerosAndOnesLLC/rDHCP/issues). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
