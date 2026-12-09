@@ -601,6 +601,10 @@ active-active and Raft HA backends are implemented.
 - **Pull requests** run checks only, on GitHub-hosted `ubuntu-latest` runners: `cargo fmt --check`, `cargo clippy --all-targets -D warnings`, `cargo test`. No release builds or artifacts.
 - **Merges to `main`** don't re-run CI; the PR checks already covered the change.
 - **Releases**: `gh release create v<version> --generate-notes`. Publishing the release triggers `release.yml`, which builds static musl binaries for x86_64 and aarch64 (via `cross`) on GitHub-hosted `ubuntu-latest` and uploads the tarballs to that release. To rebuild an existing release, run the workflow manually with its tag.
+- **Discord announcement**: once the upload finishes for a stable release, `release.yml` calls
+  `discord-release.yml`, which posts the changes since the previous stable release to
+  Discord. Pre-releases aren't announced. The webhook is the `DISCORD_RELEASE_WEBHOOK`
+  repo secret. To re-announce a release, run `discord-release.yml` manually with its tag.
 
 ## Community
 
