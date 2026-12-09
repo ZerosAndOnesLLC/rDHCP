@@ -81,3 +81,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" artifacts/*/*.tar.gz --clobber --repo "$GITHUB_REPOSITORY"
+
+  # Announce on Discord once the release's assets are uploaded. Stable
+  # releases only (discord-release.yml checks); a manual rebuild via
+  # workflow_dispatch doesn't re-announce.
+  announce:
+    name: Announce on Discord
+    needs: release
+    if: github.event_name == 'release'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/discord-release.yml
+    with:
+      tag: ${{ github.event.release.tag_name }}
+    secrets:
+      DISCORD_RELEASE_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
