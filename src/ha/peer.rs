@@ -39,16 +39,25 @@ impl TlsConfig {
             root_store.add(cert.clone())?;
         }
 
+        // Explicit aws-lc-rs provider: its default kx groups lead with the
+        // X25519MLKEM768 post-quantum hybrid.
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+
         // Server config — require client certs (mutual TLS)
-        let server_config = rustls::ServerConfig::builder()
+        let server_config = rustls::ServerConfig::builder_with_provider(provider.clone())
+            .with_safe_default_protocol_versions()?
             .with_client_cert_verifier(
-                rustls::server::WebPkiClientVerifier::builder(Arc::new(root_store.clone()))
-                    .build()?,
+                rustls::server::WebPkiClientVerifier::builder_with_provider(
+                    Arc::new(root_store.clone()),
+                    provider.clone(),
+                )
+                .build()?,
             )
             .with_single_cert(certs.clone(), key.clone_key())?;
 
         // Client config — present our cert to the peer
-        let client_config = rustls::ClientConfig::builder()
+        let client_config = rustls::ClientConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()?
             .with_root_certificates(root_store)
             .with_client_auth_cert(certs, key)?;
 
