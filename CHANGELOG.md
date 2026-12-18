@@ -5,6 +5,14 @@ All notable changes to rDHCP will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.5] - 2026-12-18
+
+### Changed
+- HA peer mutual TLS now builds its rustls server, client and client-certificate verifier with an explicit aws-lc-rs crypto provider (`builder_with_provider`), replacing the `builder()` functions deprecated in rustls 0.23.49. The default key exchange still offers the X25519MLKEM768 post-quantum hybrid first.
+- Upgraded `nix` to 0.32 (#81).
+- Refreshed `Cargo.lock` to the latest compatible dependency releases (`rustls` 0.23.49, `aws-lc-rs` 1.20.0, `tokio` 1.54.2, `hyper` 1.13.1, `serde_json` 1.0.157, `socket2` 0.6.7, `sha2` 0.11.3, `rand` 0.10.5, and transitive updates) (#84).
+- Stable releases are now announced on the project's Discord (#82, #83).
+
 ## [0.16.4] - 2026-11-20
 
 ### Fixed
